@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Misinformation Detector</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 AI Misinformation Detector</h1>
+            <p>Verify images, videos, and text for authenticity</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-container">
+            <button class="tab-button active" data-tab="image">📷 Image</button>
+            <button class="tab-button" data-tab="video">🎥 Video</button>
+            <button class="tab-button" data-tab="text">📝 Text</button>
+        </div>
+
+        <!-- Image Upload Tab -->
+        <div id="image-tab" class="tab-content active">
+            <div class="upload-section">
+                <div class="upload-area" id="image-upload-area">
+                    <div class="upload-icon">📁</div>
+                    <p>Click to upload image or drag & drop</p>
+                    <input type="file" id="image-input" accept="image/*" hidden>
+                </div>
+                <div class="file-info" id="image-info" style="display: none;">
+                    <span class="file-name"></span>
+                    <button class="remove-btn" id="remove-image">✕</button>
+                </div>
+                <button class="verify-btn" id="verify-image" disabled>Verify Image</button>
+            </div>
+        </div>
+
+        <!-- Video Link Tab -->
+        <div id="video-tab" class="tab-content">
+            <div class="input-section">
+                <label for="video-url">Video URL:</label>
+                <input type="url" id="video-url" placeholder="https://example.com/video.mp4 or YouTube link">
+                <button class="verify-btn" id="verify-video" disabled>Verify Video</button>
+            </div>
+        </div>
+
+        <!-- Text Verification Tab -->
+        <div id="text-tab" class="tab-content">
+            <div class="input-section">
+                <label for="text-content">Text to verify:</label>
+                <textarea id="text-content" placeholder="Paste the text content you want to fact-check..." rows="6"></textarea>
+                <button class="verify-btn" id="verify-text" disabled>Verify Text</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="results-section" style="display: none;">
+            <h3>Verification Results</h3>
+            <div class="result-card" id="result-card">
+                <div class="result-status" id="result-status"></div>
+                <div class="result-confidence" id="result-confidence"></div>
+                <div class="result-details" id="result-details"></div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing content...</p>
+        </div>
+
+        <!-- Settings -->
+        <div class="settings-section">
+            <details>
+                <summary>⚙️ Settings</summary>
+                <div class="settings-content">
+                    <label for="backend-url">Backend URL:</label>
+                    <input type="url" id="backend-url" value="http://localhost:8000" placeholder="http://localhost:8000">
+                    <button class="save-btn" id="save-settings">Save</button>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
